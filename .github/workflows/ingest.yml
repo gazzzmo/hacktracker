@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: ingest
@@ -36,3 +37,12 @@ jobs:
             git commit -m "Rebuild dataset $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
+
+      # A push made with GITHUB_TOKEN does not trigger other workflows, so the
+      # deploy is dispatched explicitly. Both workflows share the "pages"
+      # concurrency group, so overlapping runs queue rather than collide.
+      - name: Trigger the site deploy
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main
