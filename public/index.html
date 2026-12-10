@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hack Tracker: corporate breaches, extortion claims and disclosures</title>
+<meta name="description" content="A running, source-linked record of companies that have been breached, the date each incident surfaced and the kinds of data reported stolen. Rebuilt daily from public registers, filings and security news.">
+<link rel="canonical" href="https://gazzzmo.github.io/hacktracker/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Hack Tracker">
+<meta property="og:description" content="One list of corporate breaches, extortion claims and security disclosures, with the data reported stolen and a link to the original source.">
+<meta property="og:url" content="https://gazzzmo.github.io/hacktracker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hack Tracker">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Hack Tracker",
+  "url": "https://gazzzmo.github.io/hacktracker/",
+  "description": "A running record of corporate data breaches, extortion claims and regulatory disclosures, rebuilt daily from public sources.",
+  "inLanguage": "en-AU",
+  "creator": { "@type": "Person", "name": "Gazzzmo" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#results-heading">Skip to the incident list</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="./"><b>Hack</b> <span>Tracker</span></a>
+    <nav aria-label="Sections">
+      <a href="./" aria-current="page">Tracker</a>
+      <a href="about.html">Method and sources</a>
+      <a href="data/incidents.json">Raw data</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Rebuilt every morning</p>
+      <h1>A running record of companies that have been breached.</h1>
+      <p>Hack Tracker reads public breach registers, stock market disclosures and security news, then keeps one list: the organisation, the date the incident surfaced, and the kinds of data reported stolen. Every record links back to the source it came from.</p>
+    </section>
+
+    <dl class="figures" id="figures">
+      <div>
+        <dt>Incidents tracked</dt>
+        <dd id="fig-incidents">0<small id="fig-incidents-sub">across organisations</small></dd>
+      </div>
+      <div>
+        <dt>Account records</dt>
+        <dd id="fig-records">0<small id="fig-records-sub">counted in total</small></dd>
+      </div>
+      <div>
+        <dt>Sources</dt>
+        <dd id="fig-sources">0<small id="fig-sources-sub">feeds and registers</small></dd>
+      </div>
+      <div>
+        <dt>Last rebuild</dt>
+        <dd id="fig-updated">-<small id="fig-updated-sub">daily at 05:00 UTC</small></dd>
+      </div>
+    </dl>
+  </div>
+
+  <section class="controls" aria-label="Filter incidents">
+    <div class="wrap">
+      <div class="bar">
+        <label for="q" class="skip">Search incidents</label>
+        <input class="search" id="q" type="search" placeholder="Search company, domain, extortion group or data type" autocomplete="off" spellcheck="false">
+        <label for="f-source" class="skip">Source</label>
+        <select id="f-source">
+          <option value="">All sources</option>
+          <option value="hibp">Have I Been Pwned</option>
+          <option value="sec">SEC 8-K filings</option>
+          <option value="ransomware">ransomware.live</option>
+          <option value="therecord">The Record</option>
+          <option value="databreaches">DataBreaches.net</option>
+          <option value="bleepingcomputer">BleepingComputer</option>
+          <option value="securityweek">SecurityWeek</option>
+          <option value="krebs">Krebs on Security</option>
+          <option value="thn">The Hacker News</option>
+          <option value="itnews">iTnews</option>
+          <option value="darkreading">Dark Reading</option>
+          <option value="cyberscoop">CyberScoop</option>
+          <option value="securityaffairs">Security Affairs</option>
+          <option value="cluley">Graham Cluley</option>
+          <option value="cso">CSO Online</option>
+        </select>
+        <label for="f-kind" class="skip">Record type</label>
+        <select id="f-kind">
+          <option value="">Every record</option>
+          <option value="breach">Confirmed breaches</option>
+          <option value="disclosure">8-K disclosures</option>
+          <option value="extortion">Extortion claims</option>
+          <option value="report">Press reports</option>
+        </select>
+        <label for="f-period" class="skip">Period</label>
+        <select id="f-period">
+          <option value="12m">Last 12 months</option>
+          <option value="3y">Last 3 years</option>
+          <option value="5y">Last 5 years</option>
+          <option value="all">All time</option>
+        </select>
+        <label for="f-sort" class="skip">Sort order</label>
+        <select id="f-sort">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="records">Largest haul</option>
+        </select>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by data type"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="statusline">
+      <span id="status">Loading the register...</span>
+      <button type="button" id="reset" hidden>Clear filters</button>
+    </div>
+
+    <h2 id="results-heading" class="skip">Incidents</h2>
+    <ul class="results" id="results"></ul>
+
+    <div class="more" id="more" hidden>
+      <button type="button">Load more records</button>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <p>No incidents match those filters. Try a broader period, or clear the search.</p>
+    </div>
+
+    <noscript>
+      <p style="padding:2rem 0;font-family:system-ui,sans-serif;font-size:.9rem;color:#514a3f">
+        This tracker filters its dataset in the browser, so it needs JavaScript. The raw data is a plain file: <a href="data/incidents.json">data/incidents.json</a>.
+      </p>
+    </noscript>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>An independent tracker, maintained from Australia. Not affiliated with any vendor named here.</span>
+    <span><a href="about.html">Method and sources</a> · <a href="data/incidents.json">Raw dataset</a> · <a href="mailto:herbie@howells.io">Corrections</a></span>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

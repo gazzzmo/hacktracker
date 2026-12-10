@@ -1,0 +1,38 @@
+name: Rebuild dataset
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run ingest pipeline
+        run: python3 ingest/build.py
+
+      - name: Commit the new dataset
+        run: |
+          git config user.name "hacktracker-bot"
+          git config user.email "herbie@howells.io"
+          git add public/data/incidents.json
+          if git diff --cached --quiet; then
+            echo "No change in the dataset."
+          else
+            git commit -m "Rebuild dataset $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi

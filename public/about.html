@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method and sources · Hack Tracker</title>
+<meta name="description" content="Where Hack Tracker gets its records, how data types are attributed, what each confidence label means, and what the site deliberately leaves out.">
+<link rel="canonical" href="https://gazzzmo.github.io/hacktracker/about.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Method and sources · Hack Tracker">
+<meta property="og:description" content="How the incident list is built: sources, attribution rules, confidence labels and limits.">
+<meta property="og:url" content="https://gazzzmo.github.io/hacktracker/about.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hack Tracker">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="./"><b>Hack</b> <span>Tracker</span></a>
+    <nav aria-label="Sections">
+      <a href="./">Tracker</a>
+      <a href="about.html" aria-current="page">Method and sources</a>
+      <a href="data/incidents.json">Raw data</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="prose" style="padding-top:3rem">
+      <h1>What is on this list, and what is not.</h1>
+
+      <p>Hack Tracker is one table of organisations that have lost data or been extorted. A script runs every morning, pulls from the public sources listed below, and writes a single data file. The page you are reading renders that file.</p>
+
+      <p>Nothing here is obtained by breaking into anything. There is no scraping of criminal leak sites, and no personal information beyond the general categories already published by the source.</p>
+
+      <h2>Where the records come from</h2>
+
+      <table class="table">
+        <thead>
+          <tr><th>Source</th><th>What it contributes</th><th>Confidence</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Have I Been Pwned</td>
+            <td>The full verified breach corpus, with the organisation, breach date, number of accounts and its own list of data classes.</td>
+            <td>Verified</td>
+          </tr>
+          <tr>
+            <td>SEC EDGAR</td>
+            <td>US filings on Form 8-K that report a material cybersecurity incident under Item 1.05. The company has a legal duty to be accurate here.</td>
+            <td>Disclosed</td>
+          </tr>
+          <tr>
+            <td>ransomware.live</td>
+            <td>Victims newly listed by extortion groups: company, sector, country, the group that claims them and any stated size of the stolen data.</td>
+            <td>Claimed</td>
+          </tr>
+          <tr>
+            <td>The Record, DataBreaches.net, BleepingComputer, SecurityWeek, Krebs on Security, The Hacker News, iTnews, Dark Reading, CyberScoop, Security Affairs, Graham Cluley, CSO Online</td>
+            <td>Security press. Headlines and summaries are filtered for breach language, then the company name is matched where the sentence structure supports it.</td>
+            <td>Reported</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>How the data types are worked out</h2>
+
+      <p>Have I Been Pwned publishes its own labels, and those are mapped onto a common vocabulary so that "Physical addresses" and "Postal addresses" land in the same bucket. For filings and press reports the text is scanned for explicit mentions: social security numbers, patient records, card numbers, credentials, and so on. If a source never says what was taken, the record says <em>Not disclosed</em> rather than guessing.</p>
+
+      <p>The original wording is kept beside the classification, under "Source classification" in each expanded record, so a wrong mapping is visible rather than hidden.</p>
+
+      <h2>What the labels mean</h2>
+
+      <ul>
+        <li><strong>Verified</strong> means the breach appears in a maintained public register with a stated date and account count.</li>
+        <li><strong>8-K filed</strong> means the organisation told the US Securities and Exchange Commission that the incident was material.</li>
+        <li><strong>Claimed</strong> means a criminal group has published the name. Extortion groups routinely exaggerate, and some victims named this way were never breached. Treat the stolen-data list on these records as an allegation.</li>
+        <li><strong>Reported</strong> means a press account. Early reports often change.</li>
+      </ul>
+
+      <h2>Known limits</h2>
+
+      <ul>
+        <li>Extortion listings are refreshed from the most recent 100 victims, so older claims drop off the feed rather than being kept forever.</li>
+        <li>Press records only carry a company name when the headline grammar supports it. Otherwise the headline stands alone as an unattributed report.</li>
+        <li>Company names come from each source verbatim, so the same organisation can appear under a legal name in one record and a trading name in another.</li>
+        <li>Incident dates differ in meaning. A register date is the breach date, a filing date is when the company told the regulator, a listing date is when the group published. Each record states which date it is carrying.</li>
+      </ul>
+
+      <h2>Corrections</h2>
+
+      <p>If a record is wrong, send the source that proves it to <a href="mailto:herbie@howells.io">herbie@howells.io</a>. Corrections are applied to the dataset, not patched on the page.</p>
+
+      <p>The whole dataset is published as a single JSON file: <a href="data/incidents.json">data/incidents.json</a>. Take it, query it, build on it.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>An independent tracker, maintained from Australia. Not affiliated with any vendor named here.</span>
+    <span><a href="./">Tracker</a> · <a href="data/incidents.json">Raw dataset</a> · <a href="mailto:herbie@howells.io">Corrections</a></span>
+  </div>
+</footer>
+</body>
+</html>

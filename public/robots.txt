@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gazzzmo.github.io/hacktracker/sitemap.xml

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hack Tracker">
+  <rect width="64" height="64" fill="#1c1a17"/>
+  <path d="M17 16v32M33 16v32M17 32h16" stroke="#fbf9f5" stroke-width="5" stroke-linecap="square" fill="none"/>
+  <path d="M40 16h9v18h-9zM40 42h9v6h-9z" fill="#a4402a"/>
+</svg>
